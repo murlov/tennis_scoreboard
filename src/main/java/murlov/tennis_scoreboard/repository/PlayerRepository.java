@@ -4,7 +4,6 @@ import jakarta.persistence.PersistenceException;
 import jakarta.persistence.RollbackException;
 import lombok.RequiredArgsConstructor;
 import murlov.tennis_scoreboard.exception.DatabaseException;
-import murlov.tennis_scoreboard.exception.DuplicateException;
 import murlov.tennis_scoreboard.mapper.PlayerMapper;
 import murlov.tennis_scoreboard.model.domain.Player;
 import murlov.tennis_scoreboard.model.entity.PlayerEntity;
@@ -51,9 +50,18 @@ public final class PlayerRepository {
 
             return playerMapper.toDomain(playerEntity);
         } catch (ConstraintViolationException e) {
-            throw new DuplicateException(
-                    "Player with name '" + name + "' already exists"
-            );
+            if ("uk_players_name".equals(e.getConstraintName()) && transaction != null && transaction.isActive()) {
+                try {
+                    transaction.rollback();
+                } catch (RollbackException rollbackException) {
+                    e.addSuppressed(rollbackException);
+                }
+            }
+             return getByName(name).orElseThrow(
+                     () -> new IllegalStateException(
+                             "Player with name '" + name + "' not found after unique constraint violation"
+                     )
+             );
         } catch (PersistenceException e) {
             if (transaction != null && transaction.isActive()) {
                 try {
