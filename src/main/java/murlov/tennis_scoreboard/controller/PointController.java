@@ -3,8 +3,8 @@ package murlov.tennis_scoreboard.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import murlov.tennis_scoreboard.dto.PointRequestDto;
-import murlov.tennis_scoreboard.dto.PointResponseDto;
-import murlov.tennis_scoreboard.mapper.PointMapper;
+import murlov.tennis_scoreboard.dto.UnfinishedMatchResponseDto;
+import murlov.tennis_scoreboard.mapper.MatchMapper;
 import murlov.tennis_scoreboard.model.domain.snapshot.UnfinishedMatchSnapshot;
 import murlov.tennis_scoreboard.service.MatchService;
 import org.springframework.http.ResponseEntity;
@@ -20,15 +20,15 @@ import java.util.UUID;
 public class PointController {
 
     private final MatchService matchService;
-    private final PointMapper pointMapper;
+    private final MatchMapper matchMapper;
 
     @PostMapping("/matches/{uuid}/point")
-    public ResponseEntity<PointResponseDto> addPoint(@PathVariable("uuid") UUID matchId,
-                                     @RequestBody
+    public ResponseEntity<UnfinishedMatchResponseDto> addPoint(@PathVariable("uuid") UUID matchId,
+                                                               @RequestBody
                                      @Valid
                                      PointRequestDto pointRequestDto) {
         UnfinishedMatchSnapshot unfinishedMatchSnapshot = matchService.addPoint(matchId, pointRequestDto);
 
-        return ResponseEntity.ok(pointMapper.toDto(unfinishedMatchSnapshot));
+        return ResponseEntity.ok(matchMapper.toDto(unfinishedMatchSnapshot));
     }
 }
