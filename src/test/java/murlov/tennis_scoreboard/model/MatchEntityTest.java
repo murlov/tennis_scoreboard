@@ -19,19 +19,18 @@ class MatchEntityTest extends AbstractTennisTest{
             ints = {0, 1}
     )
     void winMatch(int sets) {
-        vasyaPlayerScore.setSets(1);
-        kolyaPlayerScore.setSets(sets);
+        addSets(1, vasyaPlayer.name());
+        addSets(sets, kolyaPlayer.name());
 
-        vasyaPlayerScore.setGames(5);
-        winGameForPlayer("Vasya");
+        addGames(6, 0);
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Vasya must not have any points"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Kolya must not have any points"),
-                () -> assertEquals(0, vasyaPlayerScore.getGames(), "Vasya must not have any games"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must not have any games"),
-                () -> assertEquals(2, vasyaPlayerScore.getSets(), "Vasya must have 2 sets"),
-                () -> assertEquals(sets, kolyaPlayerScore.getSets(), "Kolya must have" + sets + " sets"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must not have any points"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must not have any points"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must not have any games"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Kolya must not have any games"),
+                () -> assertEquals(2, unfinishedMatch.getFirstPlayerSets(), "Vasya must have 2 sets"),
+                () -> assertEquals(sets, unfinishedMatch.getSecondPlayerSets(), "Kolya must have" + sets + " sets"),
                 () -> assertEquals("Vasya", unfinishedMatch.getWinnerName(), "Vasya must be winner")
         );
     }

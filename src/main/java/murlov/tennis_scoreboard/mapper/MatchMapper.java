@@ -4,11 +4,13 @@ import murlov.tennis_scoreboard.dto.FinishedMatchResponseDto;
 import murlov.tennis_scoreboard.dto.UnfinishedMatchResponseDto;
 import murlov.tennis_scoreboard.dto.NewMatchResponseDto;
 import murlov.tennis_scoreboard.model.domain.FinishedMatch;
+import murlov.tennis_scoreboard.model.domain.GamePoints;
+import murlov.tennis_scoreboard.model.domain.TennisSet;
 import murlov.tennis_scoreboard.model.domain.UnfinishedMatch;
+import murlov.tennis_scoreboard.model.domain.snapshot.PlayerScoreSnapshot;
 import murlov.tennis_scoreboard.model.domain.snapshot.UnfinishedMatchSnapshot;
 import murlov.tennis_scoreboard.model.entity.MatchEntity;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -18,9 +20,45 @@ public interface MatchMapper {
 
     NewMatchResponseDto toDto(UUID id);
 
+    @Mapping(target = "firstPlayerScore", source = "firstPlayerScoreSnapshot")
+    @Mapping(target = "secondPlayerScore", source = "secondPlayerScoreSnapshot")
     UnfinishedMatchResponseDto toDto(UnfinishedMatchSnapshot unfinishedMatchSnapshot);
 
+    @Mapping(target = "firstPlayerScoreSnapshot", expression = "java(toFirstPlayerScoreSnapshot(unfinishedMatch))")
+    @Mapping(target = "secondPlayerScoreSnapshot", expression = "java(toSecondPlayerScoreSnapshot(unfinishedMatch))")
     UnfinishedMatchSnapshot toSnapshot(UnfinishedMatch unfinishedMatch);
+
+    default PlayerScoreSnapshot toFirstPlayerScoreSnapshot(UnfinishedMatch unfinishedMatch) {
+        TennisSet tennisSet = unfinishedMatch.getTennisSet();
+
+        return new PlayerScoreSnapshot(
+                unfinishedMatch.getFirstPlayer().name(),
+                mapGamePoints(tennisSet.getGame().getFirstPlayerGamePoints(), tennisSet.isTieBreakActive()),
+                tennisSet.getFirstPlayerGames(),
+                unfinishedMatch.getFirstPlayerSets(),
+                mapTieBreakPoints(tennisSet.getTieBreak().getFirstPlayerTieBreakPoints(), tennisSet.isTieBreakActive())
+        );
+    }
+
+    default PlayerScoreSnapshot toSecondPlayerScoreSnapshot(UnfinishedMatch unfinishedMatch) {
+        TennisSet tennisSet = unfinishedMatch.getTennisSet();
+
+        return new PlayerScoreSnapshot(
+                unfinishedMatch.getSecondPlayer().name(),
+                mapGamePoints(tennisSet.getGame().getSecondPlayerGamePoints(), tennisSet.isTieBreakActive()),
+                tennisSet.getSecondPlayerGames(),
+                unfinishedMatch.getSecondPlayerSets(),
+                mapTieBreakPoints(tennisSet.getTieBreak().getSecondPlayerTieBreakPoints(), tennisSet.isTieBreakActive())
+        );
+    }
+
+    default GamePoints mapGamePoints(GamePoints gamePoints, boolean isTieBreakActive) {
+        return isTieBreakActive ? null : gamePoints;
+    }
+
+    default Integer mapTieBreakPoints(Integer tieBreakPoints, boolean isTieBreakActive) {
+        return isTieBreakActive ? tieBreakPoints : null;
+    }
 
     @Mapping(target = "firstPlayerName", source = "firstPlayerEntity.name")
     @Mapping(target = "secondPlayerName", source = "secondPlayerEntity.name")

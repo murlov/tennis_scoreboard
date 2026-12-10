@@ -17,84 +17,65 @@ class TennisSetTest extends AbstractTennisTest{
 
     @Test
     void shouldStartTieBreakWhenGameScoreIsSixAll() {
-        vasyaPlayerScore.setGames(6);
-        kolyaPlayerScore.setGames(5);
+        addGames(6,6);
 
-        winGameForPlayer("Kolya");
-
-        assertAll(
-                () -> assertNull(vasyaPlayerScore.getPoints(), "Regular points must not be used during a tie-break"),
-                () -> assertNull(kolyaPlayerScore.getPoints(), "Regular points must not be used during a tie-break"),
-                () -> assertNotNull(vasyaPlayerScore.getTieBreakPoints(), "Tiebreak point must be initialized when tiebreak starts"),
-                () -> assertNotNull(kolyaPlayerScore.getTieBreakPoints(), "Tiebreak point must be initialized when tiebreak starts"),
-                () -> assertTrue(unfinishedMatch.isTieBreakInSet(), "Tie-break flag must be true when tie-break starts")
-        );
+        assertTrue(unfinishedMatch.getTennisSet().isTieBreakActive(), "Tie-break flag must be true when tie-break starts");
     }
 
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4})
     void addingGameAtSixAgainstLowerScoreShouldWinSet(int kolyaGames) {
-        vasyaPlayerScore.setGames(5);
-        kolyaPlayerScore.setGames(kolyaGames);
-
-        winGameForPlayer("Vasya");
+        addGames(6, kolyaGames);
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(0, vasyaPlayerScore.getGames(), "Games must be zero"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Games must be zero"),
-                () -> assertEquals(1, vasyaPlayerScore.getSets(), "Vasya must have 1 set"),
-                () -> assertEquals(0, kolyaPlayerScore.getSets(), "Kolya must not have any set")
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Games must be zero"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Games must be zero"),
+                () -> assertEquals(1, unfinishedMatch.getFirstPlayerSets(), "Vasya must have 1 set"),
+                () -> assertEquals(0, unfinishedMatch.getSecondPlayerSets(), "Kolya must not have any set")
         );
     }
 
     @Test
     void setMustBeWonAtSevenFiveWhenScoreIsFiveAll() {
-        vasyaPlayerScore.setGames(5);
-        kolyaPlayerScore.setGames(5);
-
-        winGameForPlayer("Vasya");
+        addGames(6, 5);
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(6, vasyaPlayerScore.getGames(), "Vasya must have 6 games"),
-                () -> assertEquals(5, kolyaPlayerScore.getGames(), "Kolya must have 5 games"),
-                () -> assertEquals(0, vasyaPlayerScore.getSets(), "Vasya must not have any set"),
-                () -> assertEquals(0, kolyaPlayerScore.getSets(), "Kolya must not have any set")
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(6, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have 6 games"),
+                () -> assertEquals(5, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have 5 games"),
+                () -> assertEquals(0, unfinishedMatch.getFirstPlayerSets(), "Vasya must not have any set"),
+                () -> assertEquals(0, unfinishedMatch.getSecondPlayerSets(), "Kolya must not have any set")
         );
 
-        winGameForPlayer("Vasya");
+        addGames(1, 0);
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(0, vasyaPlayerScore.getGames(), "Vasya must have 0 games"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must have 0 games"),
-                () -> assertEquals(1, vasyaPlayerScore.getSets(), "Vasya must have 1 set"),
-                () -> assertEquals(0, kolyaPlayerScore.getSets(), "Kolya must not have any set")
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have 0 games"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have 0 games"),
+                () -> assertEquals(1, unfinishedMatch.getFirstPlayerSets(), "Vasya must have 1 set"),
+                () -> assertEquals(0, unfinishedMatch.getSecondPlayerSets(), "Kolya must not have any set")
         );
     }
 
     @Test
     void winSetByWinningTieBreak() {
-        vasyaPlayerScore.setGames(6);
-        kolyaPlayerScore.setGames(5);
-
-        winGameForPlayer("Kolya");
-        winGameForPlayer("Kolya");
+        addGames(6, 7);
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Game points must be zero"),
-                () -> assertNull(vasyaPlayerScore.getTieBreakPoints(), "Tie-break points must be null"),
-                () -> assertNull(kolyaPlayerScore.getTieBreakPoints(), "Tie-break points must be null"),
-                () -> assertFalse(unfinishedMatch.isTieBreakInSet(), "Tie-break flag must be false when tie-break end"),
-                () -> assertEquals(0, vasyaPlayerScore.getGames(), "Vasya must have 0 games"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must have 0 games"),
-                () -> assertEquals(0, vasyaPlayerScore.getSets(), "Vasya must not have any set"),
-                () -> assertEquals(1, kolyaPlayerScore.getSets(), "Kolya must have 1 set")
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Game points must be zero"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getTieBreak().getFirstPlayerTieBreakPoints(), "Tie-break points must be zero"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getTieBreak().getSecondPlayerTieBreakPoints(), "Tie-break points must be zero"),
+                () -> assertFalse(unfinishedMatch.getTennisSet().isTieBreakActive(), "Tie-break flag must be false when tie-break end"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have 0 games"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have 0 games"),
+                () -> assertEquals(0, unfinishedMatch.getFirstPlayerSets(), "Vasya must not have any set"),
+                () -> assertEquals(1, unfinishedMatch.getSecondPlayerSets(), "Kolya must have 1 set")
         );
     }
 }

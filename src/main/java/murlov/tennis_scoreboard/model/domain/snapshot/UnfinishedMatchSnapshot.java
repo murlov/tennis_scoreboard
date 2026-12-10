@@ -1,6 +1,7 @@
 package murlov.tennis_scoreboard.model.domain.snapshot;
 
-public record UnfinishedMatchSnapshot(PlayerScoreSnapshot firstPlayerScore,
-                                      PlayerScoreSnapshot secondPlayerScore,
-                                      String winnerName) {
+public record UnfinishedMatchSnapshot(PlayerScoreSnapshot firstPlayerScoreSnapshot,
+                                      PlayerScoreSnapshot secondPlayerScoreSnapshot,
+                                      String winnerName
+) {
 }

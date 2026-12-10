@@ -11,7 +11,6 @@ import murlov.tennis_scoreboard.repository.PlayerRepository;
 import murlov.tennis_scoreboard.dto.NewMatchRequestDto;
 import murlov.tennis_scoreboard.dto.PointRequestDto;
 import murlov.tennis_scoreboard.exception.NotFoundException;
-import murlov.tennis_scoreboard.model.domain.PlayerScore;
 import murlov.tennis_scoreboard.model.domain.UnfinishedMatch;
 import murlov.tennis_scoreboard.storage.UnfinishedMatchesStorage;
 import org.springframework.stereotype.Service;
@@ -42,8 +41,8 @@ public class MatchService {
                 ));
 
         UnfinishedMatch unfinishedMatch = new UnfinishedMatch(
-                new PlayerScore(firstPlayer.id(), firstPlayer.name()),
-                new PlayerScore(secondPlayer.id(), secondPlayer.name())
+                firstPlayer,
+                secondPlayer
         );
 
         unfinishedMatchesStorage.save(unfinishedMatch);
@@ -103,11 +102,11 @@ public class MatchService {
     }
 
     private void saveMatch(UnfinishedMatch unfinishedMatch, UUID matchUuid) {
-        String firstPlayerName = unfinishedMatch.getFirstPlayerScore().getName();
+        String firstPlayerName = unfinishedMatch.getFirstPlayer().name();
         String winnerName = unfinishedMatch.getWinnerName();
 
-        int firstPlayerId = unfinishedMatch.getFirstPlayerScore().getId();
-        int secondPlayerId = unfinishedMatch.getSecondPlayerScore().getId();
+        int firstPlayerId = unfinishedMatch.getFirstPlayer().id();
+        int secondPlayerId = unfinishedMatch.getSecondPlayer().id();
 
         int winnerId = firstPlayerName.equals(winnerName) ? firstPlayerId : secondPlayerId;
 

@@ -4,7 +4,7 @@ import murlov.tennis_scoreboard.model.domain.GamePoints;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,66 +17,59 @@ class GameTest extends AbstractTennisTest{
 
     @Test
     void addingPointAtFortyFortyShouldGiveAdvantage() {
-        vasyaPlayerScore.setPoints(GamePoints.FORTY);
-        kolyaPlayerScore.setPoints(GamePoints.FORTY);
+        addPoints(3, 3);
 
         unfinishedMatch.addPoint("Kolya");
 
         assertAll(
-                () -> assertEquals(GamePoints.ADVANTAGE, kolyaPlayerScore.getPoints(), "Kolya must have advantage"),
-                () -> assertEquals(GamePoints.FORTY, vasyaPlayerScore.getPoints(), "Vasya must have forty points"),
-                () -> assertEquals(0, vasyaPlayerScore.getGames(), "Vasya must have zero games"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must have zero games")
+                () -> assertEquals(GamePoints.FORTY, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must have forty points"),
+                () -> assertEquals(GamePoints.ADVANTAGE, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must have advantage"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have zero games"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have zero games")
         );
     }
 
     @ParameterizedTest
-    @EnumSource(
-            value = GamePoints.class,
-            names = {"ZERO", "FIFTEEN", "THIRTY"}
-    )
-    void addingPointAtFortyAgainstLowerScoreShouldWinGame(GamePoints points) {
-        vasyaPlayerScore.setPoints(GamePoints.FORTY);
-        kolyaPlayerScore.setPoints(points);
+    @ValueSource(ints = {0,1,2})
+    void addingPointAtFortyAgainstLowerScoreShouldWinGame(int points) {
+        addPoints(3, points);
 
         unfinishedMatch.addPoint("Vasya");
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Vasya's points must reset to zero after winning the game"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Kolya's points must reset to zero after Vasya wins the game"),
-                () -> assertEquals(1, vasyaPlayerScore.getGames(), "Vasya must have one game"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must have zero games")
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya's points must reset to zero after winning the game"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya's points must reset to zero after Vasya wins the game"),
+                () -> assertEquals(1, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have one game"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have zero games")
         );
     }
 
 
     @Test
     void addingPointAtAdvantageAgainstFortyShouldWinGame() {
-        vasyaPlayerScore.setPoints(GamePoints.ADVANTAGE);
-        kolyaPlayerScore.setPoints(GamePoints.FORTY);
+        addPoints(5,4);
 
         unfinishedMatch.addPoint("Vasya");
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, vasyaPlayerScore.getPoints(), "Vasya's points must reset to zero after winning the game"),
-                () -> assertEquals(GamePoints.ZERO, kolyaPlayerScore.getPoints(), "Kolya's points must reset to zero after Vasya wins the game"),
-                () -> assertEquals(1, vasyaPlayerScore.getGames(), "Vasya must have one game"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must have zero games")
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya's points must reset to zero after winning the game"),
+                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya's points must reset to zero after Vasya wins the game"),
+                () -> assertEquals(1, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have one game"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have zero games")
         );
     }
 
     @Test
     void addingPointAtAdvantageAgainstFortyShouldGiveFortyForty() {
-        vasyaPlayerScore.setPoints(GamePoints.ADVANTAGE);
-        kolyaPlayerScore.setPoints(GamePoints.FORTY);
+        addPoints(5,4);
 
         unfinishedMatch.addPoint("Kolya");
 
         assertAll(
-                () -> assertEquals(GamePoints.FORTY, vasyaPlayerScore.getPoints(), "Vasya must have forty points"),
-                () -> assertEquals(GamePoints.FORTY, kolyaPlayerScore.getPoints(), "Kolya must have forty points"),
-                () -> assertEquals(0, vasyaPlayerScore.getGames(), "Vasya must have zero games"),
-                () -> assertEquals(0, kolyaPlayerScore.getGames(), "Kolya must have zero games")
+                () -> assertEquals(GamePoints.FORTY, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must have forty points"),
+                () -> assertEquals(GamePoints.FORTY, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must have forty points"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have zero games"),
+                () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have zero games")
         );
     }
 }

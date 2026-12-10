@@ -1,58 +1,85 @@
 package murlov.tennis_scoreboard.model.domain;
 
+import lombok.Getter;
 import murlov.tennis_scoreboard.exception.ValidationException;
 
+@Getter
 public class Game {
-    public static PointResult addGamePoint(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
-        switch (playerScore.getPoints()) {
-            case GamePoints.ZERO:
-                playerScore.setPoints(GamePoints.FIFTEEN);
-                return PointResult.IN_PROGRESS;
-            case GamePoints.FIFTEEN:
-                playerScore.setPoints(GamePoints.THIRTY);
-                return PointResult.IN_PROGRESS;
-            case GamePoints.THIRTY:
-                playerScore.setPoints(GamePoints.FORTY);
-                return  PointResult.IN_PROGRESS;
-            case GamePoints.FORTY:
-                switch (opponentPlayerScore.getPoints()) {
-                    case GamePoints.FORTY:
-                        playerScore.setPoints(GamePoints.ADVANTAGE);
-                        return PointResult.IN_PROGRESS;
-                    case GamePoints.ADVANTAGE:
-                        opponentPlayerScore.setPoints(GamePoints.FORTY);
-                        return PointResult.IN_PROGRESS;
-                    case GamePoints.ZERO:
-                    case GamePoints.FIFTEEN:
-                    case GamePoints.THIRTY:
-                        playerScore.setPoints(GamePoints.ZERO);
-                        opponentPlayerScore.setPoints(GamePoints.ZERO);
-                        return PointResult.WON;
-                    default:
-                        throw new ValidationException(
+
+    private GamePoints firstPlayerGamePoints;
+    private GamePoints secondPlayerGamePoints;
+
+    public Game() {
+        firstPlayerGamePoints = GamePoints.ZERO;
+        secondPlayerGamePoints = GamePoints.ZERO;
+    }
+
+    public PointResult addPoint(PlayerNumber playerNumber) {
+
+        GamePoints playerScore;
+        GamePoints opponentPlayerScore;
+
+        if (playerNumber == PlayerNumber.FIRST) {
+            playerScore = firstPlayerGamePoints;
+            opponentPlayerScore = secondPlayerGamePoints;
+        } else {
+            playerScore = secondPlayerGamePoints;
+            opponentPlayerScore = firstPlayerGamePoints;
+        }
+
+        PointResult pointResult;
+
+        switch (playerScore) {
+            case GamePoints.ZERO -> {
+                playerScore = GamePoints.FIFTEEN;
+                pointResult = PointResult.IN_PROGRESS;
+            }
+            case GamePoints.FIFTEEN -> {
+                playerScore = GamePoints.THIRTY;
+                pointResult = PointResult.IN_PROGRESS;
+            }
+            case GamePoints.THIRTY -> {
+                playerScore = GamePoints.FORTY;
+                pointResult = PointResult.IN_PROGRESS;
+            }
+            case GamePoints.FORTY -> {
+                switch (opponentPlayerScore) {
+                    case GamePoints.FORTY -> {
+                        playerScore = GamePoints.ADVANTAGE;
+                        pointResult = PointResult.IN_PROGRESS;
+                    }
+                    case GamePoints.ADVANTAGE -> {
+                        opponentPlayerScore = GamePoints.FORTY;
+                        pointResult = PointResult.IN_PROGRESS;
+                    }
+                    case GamePoints.ZERO, GamePoints.FIFTEEN, GamePoints.THIRTY -> {
+                        playerScore = GamePoints.ZERO;
+                        opponentPlayerScore = GamePoints.ZERO;
+                        pointResult = PointResult.WON;
+                    }
+                    default -> throw new ValidationException(
                                 "Unexpected points number"
                         );
                 }
-            case GamePoints.ADVANTAGE:
-                playerScore.setPoints(GamePoints.ZERO);
-                opponentPlayerScore.setPoints(GamePoints.ZERO);
-                return PointResult.WON;
-            default:
-                throw new ValidationException(
+            }
+            case GamePoints.ADVANTAGE -> {
+                playerScore = GamePoints.ZERO;
+                opponentPlayerScore = GamePoints.ZERO;
+                pointResult = PointResult.WON;
+            }
+            default -> throw new ValidationException(
                         "Unexcepted points number"
                 );
         }
-    }
 
-    public static PointResult addTieBreakPoint(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
-        playerScore.setTieBreakPoints(playerScore.getTieBreakPoints() + 1);
-        if (playerScore.getTieBreakPoints() >= 7 &&
-                (playerScore.getTieBreakPoints() - opponentPlayerScore.getTieBreakPoints() >= 2)) {
-            playerScore.setTieBreakPoints(0);
-            opponentPlayerScore.setTieBreakPoints(0);
-            return PointResult.WON;
+        if (playerNumber == PlayerNumber.FIRST) {
+            firstPlayerGamePoints = playerScore;
+            secondPlayerGamePoints = opponentPlayerScore;
         } else {
-            return PointResult.IN_PROGRESS;
+            firstPlayerGamePoints = opponentPlayerScore;
+            secondPlayerGamePoints = playerScore;
         }
+
+        return pointResult;
     }
 }

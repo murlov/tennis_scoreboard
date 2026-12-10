@@ -1,48 +1,73 @@
 package murlov.tennis_scoreboard.model.domain;
 
+import lombok.Getter;
+
+@Getter
 public class TennisSet {
 
-    public static PointResult addGamePoint(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
+    private final Game game;
+    private final TieBreak tieBreak;
+    private int firstPlayerGames;
+    private int secondPlayerGames;
+    private boolean isTieBreakActive;
 
-        PointResult pointResult = Game.addGamePoint(playerScore, opponentPlayerScore);
-
-        if (pointResult == PointResult.IN_PROGRESS) {
-            return PointResult.IN_PROGRESS;
-        } else {
-            playerScore.setGames(playerScore.getGames() + 1);
-            if (isTieBreak(playerScore, opponentPlayerScore)) {
-                return PointResult.TIEBREAK;
-            }
-            if (playerScore.getGames() == 7
-                    && opponentPlayerScore.getGames() == 5) {
-                playerScore.setGames(0);
-                opponentPlayerScore.setGames(0);
-                return PointResult.WON;
-            } else if (playerScore.getGames() == 6
-                    && opponentPlayerScore.getGames() < 5) {
-                playerScore.setGames(0);
-                opponentPlayerScore.setGames(0);
-                return PointResult.WON;
-            } else {
-                return  PointResult.IN_PROGRESS;
-            }
-        }
+    public TennisSet() {
+        game = new Game();
+        tieBreak = new TieBreak();
+        isTieBreakActive = false;
     }
 
-    public static PointResult addTieBreakPoint(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
-        PointResult pointResult = Game.addTieBreakPoint(playerScore, opponentPlayerScore);
+    public PointResult addPoint(PlayerNumber playerNumber) {
 
-        if (pointResult == PointResult.WON) {
-            playerScore.setGames(0);
-            opponentPlayerScore.setGames(0);
-            return PointResult.WON;
+        PointResult pointResult;
+
+        int games;
+        int opponentGames;
+
+        if (playerNumber == PlayerNumber.FIRST) {
+            games = firstPlayerGames;
+            opponentGames = secondPlayerGames;
         } else {
-            return PointResult.IN_PROGRESS;
+            games = secondPlayerGames;
+            opponentGames = firstPlayerGames;
         }
-    }
 
-    private static boolean isTieBreak(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
-        return playerScore.getGames() == 6
-                && opponentPlayerScore.getGames() == 6;
+        if (isTieBreakActive) {
+            pointResult = tieBreak.addPoint(playerNumber);
+
+            if (pointResult == PointResult.WON) {
+                games = 0;
+                opponentGames = 0;
+                isTieBreakActive = false;
+            }
+        } else {
+            pointResult = game.addPoint(playerNumber);
+
+            if (pointResult == PointResult.WON) {
+                games++;
+                if (games == 6 && opponentGames == 6) {
+                    isTieBreakActive = true;
+                    pointResult = PointResult.IN_PROGRESS;
+                } else if (games == 7 && opponentGames == 5) {
+                    games = 0;
+                    opponentGames = 0;
+                } else if (games == 6 && opponentGames < 5) {
+                    games = 0;
+                    opponentGames = 0;
+                } else {
+                    pointResult = PointResult.IN_PROGRESS;
+                }
+            }
+        }
+
+        if (playerNumber == PlayerNumber.FIRST) {
+            firstPlayerGames = games;
+            secondPlayerGames = opponentGames;
+        } else {
+            firstPlayerGames = opponentGames;
+            secondPlayerGames = games;
+        }
+
+        return pointResult;
     }
 }

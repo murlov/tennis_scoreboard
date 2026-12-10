@@ -5,23 +5,27 @@ import lombok.ToString;
 import murlov.tennis_scoreboard.exception.MatchAlreadyFinishedException;
 import murlov.tennis_scoreboard.exception.ValidationException;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Getter
 @ToString
 public class UnfinishedMatch {
     private final UUID uuid;
-    private final PlayerScore firstPlayerScore;
-    private final PlayerScore secondPlayerScore;
+    private final Player firstPlayer;
+    private final Player secondPlayer;
+    private final TennisSet tennisSet;
+    private int firstPlayerSets;
+    private int secondPlayerSets;
     private String winnerName;
-    private boolean isTieBreakInSet;
 
-    public UnfinishedMatch(PlayerScore firstPlayerScore,
-                           PlayerScore secondPlayerScore) {
+    public UnfinishedMatch(Player firstPlayer,
+                           Player secondPlayer) {
         uuid = UUID.randomUUID();
-        this.firstPlayerScore = firstPlayerScore;
-        this.secondPlayerScore = secondPlayerScore;
+        this.firstPlayer = firstPlayer;
+        this.secondPlayer = secondPlayer;
+        tennisSet = new TennisSet();
+        firstPlayerSets = 0;
+        secondPlayerSets = 0;
     }
 
     public void addPoint(String name) {
@@ -32,71 +36,40 @@ public class UnfinishedMatch {
             );
         }
 
-        PlayerScore playerScore = getPlayerScoreByName(name)
-                .orElseThrow(() -> new ValidationException(
-                        "Wrong player name"
-                ));
+        PlayerNumber playerNumber;
+        int playerSets;
 
-        PlayerScore opponentPlayerScore = getOpponentPlayerScore(playerScore);
-
-        if (isTieBreakInSet) {
-            addTieBreakPoint(playerScore, opponentPlayerScore);
+        if (name.equals(firstPlayer.name())) {
+            playerNumber = PlayerNumber.FIRST;
+            playerSets = firstPlayerSets;
+        } else if (name.equals(secondPlayer.name())) {
+            playerNumber = PlayerNumber.SECOND;
+            playerSets = secondPlayerSets;
         } else {
-            addGamePoint(playerScore, opponentPlayerScore);
+            throw new ValidationException(
+                    "Wrong player name"
+            );
         }
-    }
 
-    private void addTieBreakPoint(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
-        PointResult pointResult = TennisSet.addTieBreakPoint(playerScore, opponentPlayerScore);
+        PointResult pointResult = tennisSet.addPoint(playerNumber);
 
         if (pointResult == PointResult.WON) {
-            playerScore.setSets(playerScore.getSets() + 1);
-            if (playerScore.getSets() == 2) {
-                winnerName = playerScore.getName();
+            playerSets++;
+            if (playerSets == 2) {
+                if (playerNumber == PlayerNumber.FIRST) {
+                    firstPlayerSets = playerSets;
+                    winnerName = firstPlayer.name();
+                } else {
+                    secondPlayerSets = playerSets;
+                    winnerName = secondPlayer.name();
+                }
             } else {
-                isTieBreakInSet = false;
-                playerScore.setPoints(GamePoints.ZERO);
-                opponentPlayerScore.setPoints(GamePoints.ZERO);
-                playerScore.setTieBreakPoints(null);
-                opponentPlayerScore.setTieBreakPoints(null);
+                if (playerNumber == PlayerNumber.FIRST) {
+                    firstPlayerSets = playerSets;
+                } else {
+                    secondPlayerSets = playerSets;
+                }
             }
-        }
-    }
-
-    private void addGamePoint(PlayerScore playerScore, PlayerScore opponentPlayerScore) {
-
-        PointResult pointResult = TennisSet.addGamePoint(playerScore, opponentPlayerScore);
-
-        if (pointResult == PointResult.WON) {
-            playerScore.setSets(playerScore.getSets() + 1);
-            if (playerScore.getSets() == 2) {
-                winnerName = playerScore.getName();
-            }
-
-        } else if (pointResult == PointResult.TIEBREAK) {
-            playerScore.setPoints(null);
-            opponentPlayerScore.setPoints(null);
-            playerScore.setTieBreakPoints(0);
-            opponentPlayerScore.setTieBreakPoints(0);
-            isTieBreakInSet = true;
-        }
-    }
-
-    private Optional<PlayerScore> getPlayerScoreByName(String name) {
-        if (firstPlayerScore.getName().equals(name)) {
-            return Optional.of(firstPlayerScore);
-        } else if (secondPlayerScore.getName().equals(name)) {
-            return  Optional.of(secondPlayerScore);
-        } else {
-            return Optional.empty();
-        }
-    }
-
-    private PlayerScore getOpponentPlayerScore(PlayerScore playerScore) {
-        if (firstPlayerScore.equals(playerScore)) {
-            return secondPlayerScore;
-        } else {
-            return  firstPlayerScore;
         }
     }
 }
