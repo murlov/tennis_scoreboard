@@ -33,7 +33,7 @@ public class MatchController {
 
         UUID uuid = matchService.createMatch(newMatchRequestDto);
 
-        return ResponseEntity.ok(matchMapper.toDto(uuid));
+        return ResponseEntity.ok(new NewMatchResponseDto(uuid));
     }
 
     @GetMapping("/matches/{uuid}")

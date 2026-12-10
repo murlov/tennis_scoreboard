@@ -2,7 +2,6 @@ package murlov.tennis_scoreboard.mapper;
 
 import murlov.tennis_scoreboard.dto.FinishedMatchResponseDto;
 import murlov.tennis_scoreboard.dto.UnfinishedMatchResponseDto;
-import murlov.tennis_scoreboard.dto.NewMatchResponseDto;
 import murlov.tennis_scoreboard.model.domain.FinishedMatch;
 import murlov.tennis_scoreboard.model.domain.GamePoints;
 import murlov.tennis_scoreboard.model.domain.TennisSet;
@@ -13,12 +12,9 @@ import murlov.tennis_scoreboard.model.entity.MatchEntity;
 import org.mapstruct.*;
 
 import java.util.List;
-import java.util.UUID;
 
 @Mapper(componentModel = "spring")
 public interface MatchMapper {
-
-    NewMatchResponseDto toDto(UUID id);
 
     @Mapping(target = "firstPlayerScore", source = "firstPlayerScoreSnapshot")
     @Mapping(target = "secondPlayerScore", source = "secondPlayerScoreSnapshot")
