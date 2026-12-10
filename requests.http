@@ -34,3 +34,8 @@ Accept: application/json
 GET http://localhost:8080/matches/{{id}}
 Content-Type: application/json
 Accept: application/json
+
+### Получение завершённых матчей
+GET http://localhost:8080/matches
+Content-Type: application/json
+Accept: application/json
