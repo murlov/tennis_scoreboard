@@ -64,7 +64,7 @@ public class MatchService {
                 return matchMapper.toSnapshot(unfinishedMatch);
             } else {
                 throw new MatchAlreadyFinishedException(
-                        "Math with UUID " + matchUuid + " is already finished"
+                        "Matсh with UUID " + matchUuid + " is already finished"
                 );
             }
         }
