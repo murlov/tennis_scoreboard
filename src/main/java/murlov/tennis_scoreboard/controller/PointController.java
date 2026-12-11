@@ -25,8 +25,8 @@ public class PointController {
     @PostMapping("/matches/{uuid}/point")
     public ResponseEntity<UnfinishedMatchResponseDto> addPoint(@PathVariable("uuid") UUID matchId,
                                                                @RequestBody
-                                     @Valid
-                                     PointRequestDto pointRequestDto) {
+                                                               @Valid
+                                                               PointRequestDto pointRequestDto) {
         UnfinishedMatchSnapshot unfinishedMatchSnapshot = matchService.addPoint(matchId, pointRequestDto);
 
         return ResponseEntity.ok(matchMapper.toDto(unfinishedMatchSnapshot));
