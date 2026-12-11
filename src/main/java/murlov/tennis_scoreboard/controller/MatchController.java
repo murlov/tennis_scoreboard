@@ -15,6 +15,7 @@ import murlov.tennis_scoreboard.util.validator.MatchValidator;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
@@ -33,7 +34,11 @@ public class MatchController {
 
         UUID uuid = matchService.createMatch(newMatchRequestDto);
 
-        return ResponseEntity.ok(new NewMatchResponseDto(uuid));
+        return  ResponseEntity
+                .created(URI.create("/matches/" + uuid))
+                .body(
+                        new NewMatchResponseDto(uuid)
+                );
     }
 
     @GetMapping("/matches/{uuid}")
