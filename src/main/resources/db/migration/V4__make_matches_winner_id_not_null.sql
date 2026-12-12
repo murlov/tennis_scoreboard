@@ -1,0 +1,2 @@
+ALTER TABLE matches
+ALTER COLUMN winner_id SET NOT NULL;
