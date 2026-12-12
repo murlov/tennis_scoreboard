@@ -74,8 +74,8 @@ public final class MatchRepository {
                                     "JOIN FETCH m.firstPlayerEntity " +
                                     "JOIN FETCH m.secondPlayerEntity " +
                                     "JOIN FETCH m.winnerEntity " +
-                                    "WHERE m.firstPlayerEntity.name = :playerName " +
-                                    "OR m.secondPlayerEntity.name = :playerName",
+                                    "WHERE lower(m.firstPlayerEntity.name) = lower(:playerName) " +
+                                    "OR lower(m.secondPlayerEntity.name) = lower(:playerName)",
                             MatchEntity.class
                     )
                     .setParameter("playerName", playerName)

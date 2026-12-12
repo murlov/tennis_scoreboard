@@ -25,7 +25,7 @@ public final class PlayerRepository {
     public Optional<Player> getByName(String name) {
         try (Session session = sessionFactory.openSession()) {
             Optional<PlayerEntity> playerEntity = session.createQuery(
-                            "FROM PlayerEntity p WHERE p.name = :name",
+                            "FROM PlayerEntity p WHERE lower(p.name) = lower(:name)",
                             PlayerEntity.class
                     )
                     .setParameter("name", name)
