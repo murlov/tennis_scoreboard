@@ -6,7 +6,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MatchEntityTest extends AbstractTennisTest{
+class MatchTest extends AbstractTennisTest{
 
     @ParameterizedTest
     @ValueSource(
