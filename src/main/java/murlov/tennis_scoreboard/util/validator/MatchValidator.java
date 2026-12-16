@@ -10,7 +10,7 @@ public final class MatchValidator {
     public static void validate(NewMatchRequestDto newMatchRequestDto) {
 
         if (newMatchRequestDto.firstPlayerName()
-                .equals(newMatchRequestDto.secondPlayerName())) {
+                .equalsIgnoreCase(newMatchRequestDto.secondPlayerName())) {
             throw new ValidationException(
                     "Player names must be different"
             );
