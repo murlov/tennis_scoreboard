@@ -1,17 +1,11 @@
 package murlov.tennis_scoreboard.model;
 
 import murlov.tennis_scoreboard.model.domain.GamePoints;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TieBreakTest extends AbstractTennisTest{
-
-    @BeforeEach
-    void setUpTieBreak() {
-        setUp();
-    }
 
     @Test
     void tieBreakAtSevenSixMustContinue() {

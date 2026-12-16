@@ -2,6 +2,7 @@ package murlov.tennis_scoreboard.model;
 
 import murlov.tennis_scoreboard.model.domain.Player;
 import murlov.tennis_scoreboard.model.domain.UnfinishedMatch;
+import org.junit.jupiter.api.BeforeEach;
 
 public abstract class AbstractTennisTest {
 
@@ -9,6 +10,7 @@ public abstract class AbstractTennisTest {
     protected Player kolyaPlayer;
     protected UnfinishedMatch unfinishedMatch;
 
+    @BeforeEach
     protected void setUp() {
         vasyaPlayer = new Player(1, "Vasya");
         kolyaPlayer = new Player(2, "Kolya");
