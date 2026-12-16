@@ -17,7 +17,7 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public final class PlayerRepository {
+public class PlayerRepository {
 
     private final SessionFactory sessionFactory;
     private final PlayerMapper playerMapper;

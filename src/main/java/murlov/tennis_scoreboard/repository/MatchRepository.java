@@ -17,7 +17,7 @@ import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
-public final class MatchRepository {
+public class MatchRepository {
 
     private static final int PAGE_SIZE = 5;
 
