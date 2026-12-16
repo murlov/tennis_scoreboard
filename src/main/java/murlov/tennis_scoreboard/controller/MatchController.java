@@ -50,7 +50,7 @@ public class MatchController {
 
     @GetMapping("/matches")
     public ResponseEntity<List<FinishedMatchResponseDto>> getMatches(
-            @RequestParam(name = "page", required = false)
+            @RequestParam(name = "page", required = false, defaultValue = "1")
             @Min(1)
             Integer page,
             @RequestParam(name = "playerName", required = false) String playerName

@@ -79,10 +79,6 @@ public class MatchService {
     }
 
     public List<FinishedMatch> getFinishedMatches(Integer page, String playerName) {
-        if (page == null) {
-            page = 1;
-        }
-
         if (playerName == null) {
             return matchRepository.getFinishedMatches(page);
         } else {
