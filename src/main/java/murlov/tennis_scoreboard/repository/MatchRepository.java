@@ -54,6 +54,9 @@ public class MatchRepository {
         try (Session session = sessionFactory.openSession()) {
             List<MatchEntity> matchEntities = session.createQuery(
                     "FROM MatchEntity m " +
+                            "JOIN FETCH m.firstPlayerEntity " +
+                            "JOIN FETCH m.secondPlayerEntity " +
+                            "JOIN FETCH m.winnerEntity " +
                             "ORDER BY m.id DESC",
                     MatchEntity.class
                     )
@@ -75,7 +78,8 @@ public class MatchRepository {
                                     "JOIN FETCH m.secondPlayerEntity " +
                                     "JOIN FETCH m.winnerEntity " +
                                     "WHERE lower(m.firstPlayerEntity.name) = lower(:playerName) " +
-                                    "OR lower(m.secondPlayerEntity.name) = lower(:playerName)",
+                                    "OR lower(m.secondPlayerEntity.name) = lower(:playerName) " +
+                                    "ORDER BY m.id DESC",
                             MatchEntity.class
                     )
                     .setParameter("playerName", playerName)
