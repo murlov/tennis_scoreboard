@@ -1,7 +1,6 @@
 package murlov.tennis_scoreboard.service;
 
 import lombok.RequiredArgsConstructor;
-import murlov.tennis_scoreboard.exception.MatchAlreadyFinishedException;
 import murlov.tennis_scoreboard.mapper.MatchMapper;
 import murlov.tennis_scoreboard.model.domain.FinishedMatch;
 import murlov.tennis_scoreboard.model.domain.Player;
@@ -63,8 +62,8 @@ public class MatchService {
 
                 return matchMapper.toSnapshot(unfinishedMatch);
             } else {
-                throw new MatchAlreadyFinishedException(
-                        "Matсh with UUID " + matchUuid + " is already finished"
+                throw new NotFoundException(
+                        "Matсh with UUID " + matchUuid + " not found"
                 );
             }
         }
@@ -90,9 +89,7 @@ public class MatchService {
         return unfinishedMatchesStorage.get(matchUuid)
                 .orElseThrow(
                         () -> new NotFoundException(
-                                "Match with UUID " +
-                                        matchUuid +
-                                        " not found"
+                                "Match with UUID " + matchUuid + " not found"
                         )
                 );
     }
