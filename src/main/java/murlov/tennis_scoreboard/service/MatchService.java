@@ -63,7 +63,7 @@ public class MatchService {
                 return matchMapper.toSnapshot(unfinishedMatch);
             } else {
                 throw new NotFoundException(
-                        "Matсh with UUID " + matchUuid + " not found"
+                        "Match with UUID " + matchUuid + " not found"
                 );
             }
         }
