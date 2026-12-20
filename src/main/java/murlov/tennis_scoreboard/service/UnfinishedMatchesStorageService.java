@@ -1,19 +1,19 @@
-package murlov.tennis_scoreboard.storage;
+package murlov.tennis_scoreboard.service;
 
 import murlov.tennis_scoreboard.model.domain.UnfinishedMatch;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
-public class UnfinishedMatchesStorage {
+@Service
+public class UnfinishedMatchesStorageService {
 
     private final Map<UUID, UnfinishedMatch> matches;
 
-    public UnfinishedMatchesStorage() {
+    public UnfinishedMatchesStorageService() {
         matches = new ConcurrentHashMap<>();
     }
 

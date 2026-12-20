@@ -11,7 +11,6 @@ import murlov.tennis_scoreboard.dto.NewMatchRequestDto;
 import murlov.tennis_scoreboard.dto.PointRequestDto;
 import murlov.tennis_scoreboard.exception.NotFoundException;
 import murlov.tennis_scoreboard.model.domain.UnfinishedMatch;
-import murlov.tennis_scoreboard.storage.UnfinishedMatchesStorage;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,7 +22,7 @@ public class MatchService {
 
     private final PlayerRepository playerRepository;
     private final MatchRepository matchRepository;
-    private final UnfinishedMatchesStorage unfinishedMatchesStorage;
+    private final UnfinishedMatchesStorageService unfinishedMatchesStorageService;
     private final MatchMapper matchMapper;
 
     public UUID createMatch(NewMatchRequestDto newMatchRequestDto) {
@@ -44,7 +43,7 @@ public class MatchService {
                 secondPlayer
         );
 
-        unfinishedMatchesStorage.save(unfinishedMatch);
+        unfinishedMatchesStorageService.save(unfinishedMatch);
 
         return unfinishedMatch.getUuid();
     }
@@ -53,7 +52,7 @@ public class MatchService {
         UnfinishedMatch unfinishedMatch = getUnfinishedMatch(matchUuid);
 
         synchronized (unfinishedMatch) {
-            if (unfinishedMatchesStorage.isExists(matchUuid)) {
+            if (unfinishedMatchesStorageService.isExists(matchUuid)) {
                 unfinishedMatch.addPoint(pointRequestDto.name());
 
                 if (unfinishedMatch.getWinnerName() != null) {
@@ -86,7 +85,7 @@ public class MatchService {
     }
 
     private UnfinishedMatch getUnfinishedMatch(UUID matchUuid) {
-        return unfinishedMatchesStorage.get(matchUuid)
+        return unfinishedMatchesStorageService.get(matchUuid)
                 .orElseThrow(
                         () -> new NotFoundException(
                                 "Match with UUID " + matchUuid + " not found"
@@ -109,6 +108,6 @@ public class MatchService {
                 winnerId
         );
 
-        unfinishedMatchesStorage.remove(matchUuid);
+        unfinishedMatchesStorageService.remove(matchUuid);
     }
 }
