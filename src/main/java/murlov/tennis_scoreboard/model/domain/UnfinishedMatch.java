@@ -2,6 +2,7 @@ package murlov.tennis_scoreboard.model.domain;
 
 import lombok.Getter;
 import lombok.ToString;
+import murlov.tennis_scoreboard.exception.NotFoundException;
 import murlov.tennis_scoreboard.exception.ValidationException;
 
 import java.util.UUID;
@@ -28,6 +29,12 @@ public class UnfinishedMatch {
     }
 
     public void addPoint(String name) {
+
+        if (winnerName != null) {
+            throw new NotFoundException(
+                    "Math with UUID " + uuid + " not found"
+            );
+        }
 
         PlayerNumber playerNumber;
         int playerSets;
