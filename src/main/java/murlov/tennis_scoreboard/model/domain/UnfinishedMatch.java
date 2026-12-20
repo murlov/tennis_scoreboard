@@ -32,7 +32,7 @@ public class UnfinishedMatch {
 
         if (winnerName != null) {
             throw new NotFoundException(
-                    "Math with UUID " + uuid + " not found"
+                    "Match with UUID " + uuid + " not found"
             );
         }
 
