@@ -1,4 +1,4 @@
-package murlov.tennis_scoreboard.model;
+package murlov.tennis_scoreboard.domain;
 
 import murlov.tennis_scoreboard.model.domain.GamePoints;
 import org.junit.jupiter.params.ParameterizedTest;

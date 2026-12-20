@@ -1,4 +1,4 @@
-package murlov.tennis_scoreboard.model;
+package murlov.tennis_scoreboard.domain;
 
 import murlov.tennis_scoreboard.model.domain.Player;
 import murlov.tennis_scoreboard.model.domain.UnfinishedMatch;
