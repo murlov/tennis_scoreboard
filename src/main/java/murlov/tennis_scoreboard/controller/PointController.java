@@ -6,7 +6,7 @@ import murlov.tennis_scoreboard.dto.PointRequestDto;
 import murlov.tennis_scoreboard.dto.UnfinishedMatchResponseDto;
 import murlov.tennis_scoreboard.mapper.MatchMapper;
 import murlov.tennis_scoreboard.model.domain.snapshot.UnfinishedMatchSnapshot;
-import murlov.tennis_scoreboard.service.MatchService;
+import murlov.tennis_scoreboard.service.MatchScoringService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +19,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PointController {
 
-    private final MatchService matchService;
+    private final MatchScoringService matchScoringService;
     private final MatchMapper matchMapper;
 
     @PostMapping("/matches/{uuid}/point")
@@ -27,7 +27,7 @@ public class PointController {
                                                                @RequestBody
                                                                @Valid
                                                                PointRequestDto pointRequestDto) {
-        UnfinishedMatchSnapshot unfinishedMatchSnapshot = matchService.addPoint(matchId, pointRequestDto);
+        UnfinishedMatchSnapshot unfinishedMatchSnapshot = matchScoringService.addPoint(matchId, pointRequestDto);
 
         return ResponseEntity.ok(matchMapper.toDto(unfinishedMatchSnapshot));
     }

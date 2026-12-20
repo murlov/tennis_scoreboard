@@ -10,7 +10,9 @@ import murlov.tennis_scoreboard.dto.NewMatchResponseDto;
 import murlov.tennis_scoreboard.mapper.MatchMapper;
 import murlov.tennis_scoreboard.model.domain.FinishedMatch;
 import murlov.tennis_scoreboard.model.domain.snapshot.UnfinishedMatchSnapshot;
-import murlov.tennis_scoreboard.service.MatchService;
+import murlov.tennis_scoreboard.service.FinishedMatchesSearchService;
+import murlov.tennis_scoreboard.service.MatchCreatingService;
+import murlov.tennis_scoreboard.service.UnfinishedMatchService;
 import murlov.tennis_scoreboard.util.validator.MatchValidator;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +24,9 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 public class MatchController {
-    private final MatchService matchService;
+    private final MatchCreatingService matchCreatingService;
+    private final FinishedMatchesSearchService finishedMatchesSearchService;
+    private final UnfinishedMatchService unfinishedMatchService;
     private final MatchMapper matchMapper;
 
     @PostMapping("/matches")
@@ -32,7 +36,7 @@ public class MatchController {
             NewMatchRequestDto newMatchRequestDto) {
         MatchValidator.validate(newMatchRequestDto);
 
-        UUID uuid = matchService.createMatch(newMatchRequestDto);
+        UUID uuid = matchCreatingService.createMatch(newMatchRequestDto);
 
         return  ResponseEntity
                 .created(URI.create("/matches/" + uuid))
@@ -43,7 +47,7 @@ public class MatchController {
 
     @GetMapping("/matches/{uuid}")
     public ResponseEntity<UnfinishedMatchResponseDto> getMatch(@PathVariable("uuid") UUID matchId) {
-        UnfinishedMatchSnapshot unfinishedMatchSnapshot = matchService.getUnfinishedMatchSnapshot(matchId);
+        UnfinishedMatchSnapshot unfinishedMatchSnapshot = unfinishedMatchService.getUnfinishedMatchSnapshot(matchId);
 
         return ResponseEntity.ok(matchMapper.toDto(unfinishedMatchSnapshot));
     }
@@ -55,7 +59,7 @@ public class MatchController {
             Integer page,
             @RequestParam(name = "playerName", required = false) String playerName
     ) {
-        List<FinishedMatch> finishedMatches = matchService.getFinishedMatches(page, playerName);
+        List<FinishedMatch> finishedMatches = finishedMatchesSearchService.getFinishedMatches(page, playerName);
 
         return ResponseEntity.ok(matchMapper.toDto(finishedMatches));
     }
