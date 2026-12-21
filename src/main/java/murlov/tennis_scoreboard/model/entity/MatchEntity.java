@@ -23,7 +23,7 @@ public class MatchEntity {
     private PlayerEntity secondPlayerEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "winner_id")
+    @JoinColumn(name = "winner_id", nullable = false)
     private PlayerEntity winnerEntity;
 
     public MatchEntity(PlayerEntity firstPlayerEntity, PlayerEntity secondPlayerEntity, PlayerEntity winnerEntity) {
