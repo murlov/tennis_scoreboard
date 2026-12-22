@@ -10,8 +10,8 @@ public class Game {
     private GamePoints secondPlayerGamePoints;
 
     public Game() {
-        firstPlayerGamePoints = GamePoints.ZERO;
-        secondPlayerGamePoints = GamePoints.ZERO;
+        firstPlayerGamePoints = GamePoints.LOVE;
+        secondPlayerGamePoints = GamePoints.LOVE;
     }
 
     public PointResult addPoint(PlayerNumber playerNumber) {
@@ -30,7 +30,7 @@ public class Game {
         PointResult pointResult;
 
         switch (playerScore) {
-            case GamePoints.ZERO -> {
+            case GamePoints.LOVE -> {
                 playerScore = GamePoints.FIFTEEN;
                 pointResult = PointResult.IN_PROGRESS;
             }
@@ -52,9 +52,9 @@ public class Game {
                         opponentPlayerScore = GamePoints.FORTY;
                         pointResult = PointResult.IN_PROGRESS;
                     }
-                    case GamePoints.ZERO, GamePoints.FIFTEEN, GamePoints.THIRTY -> {
-                        playerScore = GamePoints.ZERO;
-                        opponentPlayerScore = GamePoints.ZERO;
+                    case GamePoints.LOVE, GamePoints.FIFTEEN, GamePoints.THIRTY -> {
+                        playerScore = GamePoints.LOVE;
+                        opponentPlayerScore = GamePoints.LOVE;
                         pointResult = PointResult.WON;
                     }
                     default -> throw new ValidationException(
@@ -63,8 +63,8 @@ public class Game {
                 }
             }
             case GamePoints.ADVANTAGE -> {
-                playerScore = GamePoints.ZERO;
-                opponentPlayerScore = GamePoints.ZERO;
+                playerScore = GamePoints.LOVE;
+                opponentPlayerScore = GamePoints.LOVE;
                 pointResult = PointResult.WON;
             }
             default -> throw new ValidationException(

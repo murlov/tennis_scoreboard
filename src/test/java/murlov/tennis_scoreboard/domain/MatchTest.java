@@ -19,8 +19,8 @@ class MatchTest extends AbstractTennisTest{
         addGames(6, 0);
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must not have any points"),
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must not have any points"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must not have any points"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must not have any points"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must not have any games"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Kolya must not have any games"),
                 () -> assertEquals(2, unfinishedMatch.getFirstPlayerSets(), "Vasya must have 2 sets"),

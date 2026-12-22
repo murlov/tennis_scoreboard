@@ -31,8 +31,8 @@ class TieBreakTest extends AbstractTennisTest{
         assertAll(
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getTieBreak().getFirstPlayerTieBreakPoints(), "Vasya's tie-break points must be zero"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getTieBreak().getSecondPlayerTieBreakPoints(), "Kolya's tie-break points must be zero"),
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must have 0 points"),
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must have 0 points"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya must have 0 points"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya must have 0 points"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have 0 games"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have 0 games"),
                 () -> assertEquals(1, unfinishedMatch.getFirstPlayerSets(), "Vasya must have 1 set"),

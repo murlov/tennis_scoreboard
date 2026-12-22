@@ -31,8 +31,8 @@ class GameTest extends AbstractTennisTest{
         unfinishedMatch.addPoint("Vasya");
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya's points must reset to zero after winning the game"),
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya's points must reset to zero after Vasya wins the game"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya's points must reset to zero after winning the game"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya's points must reset to zero after Vasya wins the game"),
                 () -> assertEquals(1, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have one game"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have zero games")
         );
@@ -46,8 +46,8 @@ class GameTest extends AbstractTennisTest{
         unfinishedMatch.addPoint("Vasya");
 
         assertAll(
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya's points must reset to zero after winning the game"),
-                () -> assertEquals(GamePoints.ZERO, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya's points must reset to zero after Vasya wins the game"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getFirstPlayerGamePoints(), "Vasya's points must reset to zero after winning the game"),
+                () -> assertEquals(GamePoints.LOVE, unfinishedMatch.getTennisSet().getGame().getSecondPlayerGamePoints(), "Kolya's points must reset to zero after Vasya wins the game"),
                 () -> assertEquals(1, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Vasya must have one game"),
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getSecondPlayerGames(), "Kolya must have zero games")
         );
