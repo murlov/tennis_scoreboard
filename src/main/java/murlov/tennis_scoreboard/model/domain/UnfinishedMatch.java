@@ -4,6 +4,7 @@ import lombok.Getter;
 import murlov.tennis_scoreboard.exception.NotFoundException;
 import murlov.tennis_scoreboard.exception.ValidationException;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Getter
@@ -14,7 +15,6 @@ public class UnfinishedMatch {
     private final TennisSet tennisSet;
     private int firstPlayerSets;
     private int secondPlayerSets;
-    private String winnerName;
 
     public UnfinishedMatch(Player firstPlayer,
                            Player secondPlayer) {
@@ -28,7 +28,7 @@ public class UnfinishedMatch {
 
     public void addPoint(String name) {
 
-        if (winnerName != null) {
+        if (getWinnerName().isPresent()) {
             throw new NotFoundException(
                     "Match with UUID " + uuid + " not found"
             );
@@ -37,10 +37,10 @@ public class UnfinishedMatch {
         PlayerNumber playerNumber;
         int playerSets;
 
-        if (name.equals(firstPlayer.name())) {
+        if (name.equalsIgnoreCase(firstPlayer.name())) {
             playerNumber = PlayerNumber.FIRST;
             playerSets = firstPlayerSets;
-        } else if (name.equals(secondPlayer.name())) {
+        } else if (name.equalsIgnoreCase(secondPlayer.name())) {
             playerNumber = PlayerNumber.SECOND;
             playerSets = secondPlayerSets;
         } else {
@@ -53,21 +53,21 @@ public class UnfinishedMatch {
 
         if (pointResult == PointResult.WON) {
             playerSets++;
-            if (playerSets == 2) {
-                if (playerNumber == PlayerNumber.FIRST) {
-                    firstPlayerSets = playerSets;
-                    winnerName = firstPlayer.name();
-                } else {
-                    secondPlayerSets = playerSets;
-                    winnerName = secondPlayer.name();
-                }
+            if (playerNumber == PlayerNumber.FIRST) {
+                firstPlayerSets = playerSets;
             } else {
-                if (playerNumber == PlayerNumber.FIRST) {
-                    firstPlayerSets = playerSets;
-                } else {
-                    secondPlayerSets = playerSets;
-                }
+                secondPlayerSets = playerSets;
             }
+        }
+    }
+
+    public Optional<String> getWinnerName() {
+        if (firstPlayerSets == 2) {
+            return Optional.of(firstPlayer.name());
+        } else if (secondPlayerSets == 2) {
+            return Optional.of(secondPlayer.name());
+        } else {
+            return Optional.empty();
         }
     }
 }

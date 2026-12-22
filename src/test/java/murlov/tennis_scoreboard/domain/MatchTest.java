@@ -25,7 +25,7 @@ class MatchTest extends AbstractTennisTest{
                 () -> assertEquals(0, unfinishedMatch.getTennisSet().getFirstPlayerGames(), "Kolya must not have any games"),
                 () -> assertEquals(2, unfinishedMatch.getFirstPlayerSets(), "Vasya must have 2 sets"),
                 () -> assertEquals(sets, unfinishedMatch.getSecondPlayerSets(), "Kolya must have" + sets + " sets"),
-                () -> assertEquals("Vasya", unfinishedMatch.getWinnerName(), "Vasya must be winner")
+                () -> assertEquals("Vasya", unfinishedMatch.getWinnerName().orElseThrow(), "Vasya must be winner")
         );
     }
 }

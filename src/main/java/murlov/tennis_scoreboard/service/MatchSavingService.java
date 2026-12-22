@@ -14,14 +14,13 @@ public class MatchSavingService {
     private final MatchRepository matchRepository;
     private final UnfinishedMatchesStorageService unfinishedMatchesStorageService;
 
-     void saveMatch(UnfinishedMatch unfinishedMatch, UUID matchUuid) {
+     void saveMatch(UnfinishedMatch unfinishedMatch, UUID matchUuid, String winnerName) {
         String firstPlayerName = unfinishedMatch.getFirstPlayer().name();
-        String winnerName = unfinishedMatch.getWinnerName();
 
         int firstPlayerId = unfinishedMatch.getFirstPlayer().id();
         int secondPlayerId = unfinishedMatch.getSecondPlayer().id();
 
-        int winnerId = firstPlayerName.equals(winnerName) ? firstPlayerId : secondPlayerId;
+        int winnerId = firstPlayerName.equalsIgnoreCase(winnerName) ? firstPlayerId : secondPlayerId;
 
         matchRepository.saveFinishedMatch(
                 firstPlayerId,

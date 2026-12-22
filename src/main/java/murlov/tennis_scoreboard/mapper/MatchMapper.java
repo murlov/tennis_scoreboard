@@ -22,6 +22,7 @@ public interface MatchMapper {
 
     @Mapping(target = "firstPlayerScoreSnapshot", expression = "java(toFirstPlayerScoreSnapshot(unfinishedMatch))")
     @Mapping(target = "secondPlayerScoreSnapshot", expression = "java(toSecondPlayerScoreSnapshot(unfinishedMatch))")
+    @Mapping(target = "winnerName", expression = "java(toWinnerName(unfinishedMatch))")
     UnfinishedMatchSnapshot toSnapshot(UnfinishedMatch unfinishedMatch);
 
     default PlayerScoreSnapshot toFirstPlayerScoreSnapshot(UnfinishedMatch unfinishedMatch) {
@@ -54,6 +55,10 @@ public interface MatchMapper {
 
     default Integer mapTieBreakPoints(Integer tieBreakPoints, boolean isTieBreakActive) {
         return isTieBreakActive ? tieBreakPoints : null;
+    }
+
+    default String toWinnerName(UnfinishedMatch unfinishedMatch) {
+        return unfinishedMatch.getWinnerName().orElse(null);
     }
 
     @Mapping(target = "firstPlayerName", source = "firstPlayerEntity.name")

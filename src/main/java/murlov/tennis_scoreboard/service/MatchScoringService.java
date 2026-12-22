@@ -30,9 +30,9 @@ public class MatchScoringService {
             if (unfinishedMatchesStorageService.isExists(matchUuid)) {
                 unfinishedMatch.addPoint(pointRequestDto.name());
 
-                if (unfinishedMatch.getWinnerName() != null) {
-                    matchSavingService.saveMatch(unfinishedMatch, matchUuid);
-                }
+                unfinishedMatch.getWinnerName().ifPresent(
+                        winnerName -> matchSavingService.saveMatch(unfinishedMatch, matchUuid, winnerName)
+                );
 
                 return matchMapper.toSnapshot(unfinishedMatch);
             } else {
